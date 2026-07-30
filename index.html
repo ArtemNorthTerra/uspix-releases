@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Download Uspix</title>
+<style>
+  :root {
+    --bg: #0d1420;
+    --surface: #141d2e;
+    --accent: #5b9dff;
+    --accent-ink: #041225;
+    --accent-dim: #3a6bb8;
+    --text: #e8edf5;
+    --text-muted: #8492a8;
+    --rule: rgba(91, 157, 255, 0.16);
+    --rule-strong: rgba(91, 157, 255, 0.32);
+  }
+  :root[data-theme="light"] {
+    --bg: #f3f6fb;
+    --surface: #ffffff;
+    --accent: #2d6ae0;
+    --accent-ink: #ffffff;
+    --accent-dim: #b9cef2;
+    --text: #142033;
+    --text-muted: #5c6b84;
+    --rule: rgba(45, 106, 224, 0.14);
+    --rule-strong: rgba(45, 106, 224, 0.3);
+  }
+  @media (prefers-color-scheme: light) {
+    :root:not([data-theme="dark"]) {
+      --bg: #f3f6fb;
+      --surface: #ffffff;
+      --accent: #2d6ae0;
+      --accent-ink: #ffffff;
+      --accent-dim: #b9cef2;
+      --text: #142033;
+      --text-muted: #5c6b84;
+      --rule: rgba(45, 106, 224, 0.14);
+      --rule-strong: rgba(45, 106, 224, 0.3);
+    }
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body {
+    margin: 0;
+    min-height: 100%;
+    background: var(--bg);
+    color: var(--text);
+  }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 56px 20px 80px;
+    background-image:
+      linear-gradient(var(--rule) 1px, transparent 1px),
+      linear-gradient(90deg, var(--rule) 1px, transparent 1px);
+    background-size: 34px 34px;
+    background-position: center top;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .sheet { animation: rise 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  }
+
+  .mono {
+    font-family: "SF Mono", "Cascadia Code", "Roboto Mono", ui-monospace, Menlo, Consolas, monospace;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .sheet {
+    width: 100%;
+    max-width: 560px;
+    background: var(--surface);
+    border: 1px solid var(--rule-strong);
+    border-radius: 4px;
+    box-shadow: 0 30px 80px -30px rgba(0, 0, 0, 0.5);
+    overflow: hidden;
+  }
+
+  .titleblock {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 28px 32px 22px;
+    border-bottom: 1px solid var(--rule-strong);
+  }
+
+  .eyebrow {
+    display: block;
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin: 0 0 10px;
+  }
+
+  h1 {
+    font-family: "SF Mono", "Cascadia Code", "Roboto Mono", ui-monospace, Menlo, Consolas, monospace;
+    font-size: 40px;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    margin: 0;
+    text-wrap: balance;
+  }
+
+  .meta {
+    text-align: right;
+    font-size: 11px;
+    line-height: 1.7;
+    color: var(--text-muted);
+    letter-spacing: 0.03em;
+    white-space: nowrap;
+  }
+  .meta b { color: var(--text); font-weight: 600; }
+
+  .body { padding: 30px 32px 32px; }
+
+  .lede {
+    margin: 0 0 26px;
+    font-size: 15px;
+    line-height: 1.6;
+    color: var(--text-muted);
+    max-width: 46ch;
+  }
+
+  .detect {
+    display: none;
+    align-items: center;
+    gap: 8px;
+    font-size: 12.5px;
+    color: var(--text-muted);
+    margin: 0 0 12px;
+  }
+  .detect .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); flex: none; }
+  .detect b { color: var(--text); font-weight: 600; }
+
+  .cta {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    padding: 15px 20px;
+    border-radius: 3px;
+    background: var(--accent);
+    color: var(--accent-ink);
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 600;
+    border: none;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .cta:hover { box-shadow: 0 10px 24px -10px var(--accent-dim); transform: translateY(-1px); }
+  .cta:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  .cta svg { flex: none; }
+
+  .platforms {
+    list-style: none;
+    margin: 20px 0 0;
+    padding: 0;
+    display: grid;
+    gap: 1px;
+    background: var(--rule-strong);
+    border: 1px solid var(--rule-strong);
+    border-radius: 3px;
+    overflow: hidden;
+  }
+  .platforms a {
+    background: var(--surface);
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 16px;
+    font-size: 13px;
+    text-decoration: none;
+    color: inherit;
+  }
+  .platforms a:hover { background: var(--rule); }
+  .platforms .name { color: var(--text); font-weight: 600; }
+  .platforms .file { color: var(--text-muted); font-size: 12px; }
+
+  .notes {
+    margin-top: 28px;
+    border-top: 1px solid var(--rule-strong);
+    padding-top: 20px;
+  }
+  .notes .eyebrow { margin-bottom: 14px; }
+  .notes dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 12px 16px; }
+  .notes dt {
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    color: var(--accent);
+    font-weight: 700;
+    padding-top: 1px;
+    white-space: nowrap;
+  }
+  .notes dd { margin: 0; font-size: 13px; line-height: 1.55; color: var(--text-muted); }
+  .notes dd b { color: var(--text); font-weight: 600; }
+
+  footer {
+    text-align: center;
+    margin-top: 22px;
+    font-size: 11.5px;
+    color: var(--text-muted);
+    letter-spacing: 0.02em;
+  }
+  footer a { color: var(--text-muted); }
+</style>
+</head>
+<body>
+  <div class="sheet">
+    <div class="titleblock">
+      <div>
+        <span class="eyebrow">North Terra Construction — Internal Release</span>
+        <h1>USPIX</h1>
+      </div>
+      <div class="meta mono">
+        <span id="rev">REV —</span><br />
+        UPDATED <b id="updated">—</b>
+      </div>
+    </div>
+
+    <div class="body">
+      <p class="lede">Locate tracking for worksites, requests, and utility responses — synced across every device on the team. This page always links to the newest build.</p>
+
+      <p class="detect" id="detect"><span class="dot"></span><span id="detect-text"></span></p>
+
+      <a class="cta" id="primary-cta" href="#">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <path d="M8 1.5v9m0 0L4.5 7M8 10.5L11.5 7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M2.5 12.5v1a1 1 0 0 0 1 1h9a1 1 0 0 0 1-1v-1" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+        </svg>
+        <span id="cta-label">Download</span>
+      </a>
+
+      <div class="platforms">
+        <a href="https://github.com/ArtemNorthTerra/uspix-releases/releases/latest/download/Uspix-Mac-arm64.dmg">
+          <span class="name">macOS — Apple Silicon</span><span class="file mono">.dmg</span>
+        </a>
+        <a href="https://github.com/ArtemNorthTerra/uspix-releases/releases/latest/download/Uspix-Mac-x64.dmg">
+          <span class="name">macOS — Intel</span><span class="file mono">.dmg</span>
+        </a>
+        <a href="https://github.com/ArtemNorthTerra/uspix-releases/releases/latest/download/Uspix-Windows-Setup.exe">
+          <span class="name">Windows</span><span class="file mono">.exe</span>
+        </a>
+      </div>
+
+      <div class="notes">
+        <span class="eyebrow">Before you install</span>
+        <dl>
+          <dt>WINDOWS</dt>
+          <dd>You'll see a <b>"Windows protected your PC"</b> notice — expected, the installer isn't signed yet. Click <b>More info</b>, then <b>Run anyway</b>. After install, Uspix checks for updates automatically — no need to come back here.</dd>
+          <dt>MACOS</dt>
+          <dd>Not sure if you're Apple Silicon or Intel? Apple menu → <b>About This Mac</b> — "Apple M-series" is Apple Silicon, anything else is Intel. First launch: right-click the app → <b>Open</b>, since it isn't notarized yet.</dd>
+        </dl>
+      </div>
+    </div>
+  </div>
+
+  <footer>Internal distribution only — not for public download.</footer>
+
+  <script>
+    (function () {
+      var LATEST = 'https://api.github.com/repos/ArtemNorthTerra/uspix-releases/releases/latest';
+      var MAC_ARM = 'https://github.com/ArtemNorthTerra/uspix-releases/releases/latest/download/Uspix-Mac-arm64.dmg';
+      var MAC_INTEL = 'https://github.com/ArtemNorthTerra/uspix-releases/releases/latest/download/Uspix-Mac-x64.dmg';
+      var WIN = 'https://github.com/ArtemNorthTerra/uspix-releases/releases/latest/download/Uspix-Windows-Setup.exe';
+
+      var ua = navigator.userAgent;
+      var isWin = /Windows/i.test(ua);
+      var isMac = /Macintosh|Mac OS X/i.test(ua);
+      var isAppleSilicon = isMac && (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+
+      var url = null, label = null, detectText = null;
+      if (isWin) {
+        url = WIN;
+        label = 'Download for Windows';
+        detectText = "Looks like you're on <b>Windows</b>.";
+      } else if (isMac) {
+        url = isAppleSilicon ? MAC_ARM : MAC_INTEL;
+        label = 'Download for macOS' + (isAppleSilicon ? ' (Apple Silicon)' : ' (Intel)');
+        detectText = "Looks like you're on <b>macOS</b>" + (isAppleSilicon ? ' (Apple Silicon).' : '.');
+      }
+      if (url) {
+        document.getElementById('primary-cta').href = url;
+        document.getElementById('cta-label').textContent = label;
+        document.getElementById('detect-text').innerHTML = detectText;
+        document.getElementById('detect').style.display = 'flex';
+      } else {
+        document.getElementById('primary-cta').href = WIN;
+        document.getElementById('cta-label').textContent = 'Download';
+      }
+
+      fetch(LATEST).then(function (r) { return r.json(); }).then(function (data) {
+        document.getElementById('rev').innerHTML = 'REV <b>' + data.tag_name.replace(/^v/, '') + '</b>';
+        document.getElementById('updated').textContent = (data.published_at || '').slice(0, 10);
+      }).catch(function () {});
+    })();
+  </script>
+</body>
+</html>
